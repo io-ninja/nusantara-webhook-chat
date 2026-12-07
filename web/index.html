@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUSANTARA CHAT — Webhook AI Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--cream:#FFF3D6;--paper:#FFFDF4;--yellow:#FFCF3F;--red:#FF6B6B;--blue:#4D96FF;--green:#2FBF71;--orange:#FF9F45}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+body{font-family:'Space Grotesk',sans-serif;background:var(--cream);color:var(--ink);height:100dvh;display:flex;flex-direction:column}
+header{background:var(--yellow);border-bottom:4px solid var(--ink);padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{background:var(--ink);color:var(--yellow);font-family:'Archivo Black';font-size:19px;padding:6px 12px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--red);letter-spacing:.5px}
+.sub{font-family:'JetBrains Mono';font-size:12px;font-weight:700}
+.badge{margin-left:auto;display:flex;gap:8px;align-items:center;font-family:'JetBrains Mono';font-size:11px;font-weight:700}
+.dot{width:11px;height:11px;background:var(--green);border:2px solid var(--ink);display:inline-block}
+.dot.off{background:var(--red)}
+#modelBadge{background:var(--paper);border:3px solid var(--ink);padding:3px 8px;box-shadow:3px 3px 0 var(--ink)}
+main{flex:1;display:flex;min-height:0}
+aside{width:250px;background:var(--paper);border-right:3px solid var(--ink);display:flex;flex-direction:column}
+aside h2{font-family:'Archivo Black';font-size:12px;letter-spacing:1px;padding:10px;border-bottom:3px solid var(--ink)}
+#newChat{margin:10px;border:3px solid var(--ink);background:var(--yellow);font-family:'Space Grotesk';font-weight:700;font-size:12px;letter-spacing:1px;padding:9px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+#newChat:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+#sessions{flex:1;overflow-y:auto;padding:0 10px 10px}
+.sess{border:3px solid var(--ink);background:#fff;padding:8px;margin-bottom:8px;cursor:pointer;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+.sess.active{background:var(--yellow)}
+.sess .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sess .m{font-family:'JetBrains Mono';font-size:10px;color:#555;margin-top:2px}
+.sess .del{float:right;border:none;background:none;font-weight:700;cursor:pointer;font-size:14px}
+section{flex:1;display:flex;flex-direction:column;min-width:0}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:78%;border:3px solid var(--ink);padding:10px 12px;box-shadow:4px 4px 0 var(--ink);line-height:1.55;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:var(--yellow)}
+.msg.ai{align-self:flex-start;background:var(--paper)}
+.msg.sys{align-self:center;background:var(--ink);color:var(--yellow);font-family:'JetBrains Mono';font-size:12px;box-shadow:4px 4px 0 var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.toolchip{background:var(--blue);color:#fff;border:2px solid var(--ink);font-family:'JetBrains Mono';font-size:10px;font-weight:700;padding:2px 7px}
+.toolchip.done{background:var(--green)}
+.toolchip.fail{background:var(--red)}
+#typing{display:none;font-family:'JetBrains Mono';font-size:12px;font-weight:700}
+#typing.on{display:block}
+#composer{border-top:4px solid var(--ink);background:var(--paper);padding:12px;display:flex;gap:10px}
+#input{flex:1;border:3px solid var(--ink);padding:11px 12px;font-family:'Space Grotesk';font-size:15px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+#input:focus{outline:3px solid var(--blue)}
+#send{border:3px solid var(--ink);background:var(--red);color:#fff;font-family:'Archivo Black';font-size:14px;padding:0 22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+#send:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+#send:disabled{opacity:.5;cursor:wait}
+#keybar{display:none;background:var(--orange);border-bottom:3px solid var(--ink);padding:8px 14px;font-size:13px;gap:8px;align-items:center}
+#keybar.on{display:flex}
+#keybar input{flex:1;border:2px solid var(--ink);padding:6px 8px;font-family:'JetBrains Mono';font-size:12px}
+#keybar button{border:2px solid var(--ink);background:var(--ink);color:var(--yellow);font-weight:700;padding:6px 12px;cursor:pointer}
+@media (max-width:760px){
+  aside{position:fixed;left:0;top:0;bottom:0;z-index:20;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 0 rgba(0,0,0,.2)}
+  aside.open{transform:none}
+  #menuBtn{display:inline-block !important}
+  .msg{max-width:92%}
+}
+#menuBtn{display:none;border:3px solid var(--ink);background:var(--paper);font-weight:700;padding:5px 10px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+footer{background:var(--ink);color:var(--yellow);font-family:'JetBrains Mono';font-size:11px;text-align:center;padding:6px}
+</style>
+</head>
+<body>
+<header>
+  <button id="menuBtn">☰</button>
+  <div class="logo">NUSANTARA CHAT</div>
+  <div class="sub">webhook ai agent · mcp · rust</div>
+  <div class="badge"><span class="dot off" id="healthDot"></span><span id="healthText">…</span><span id="modelBadge">—</span></div>
+</header>
+<div id="keybar"><span>🔑 API key dibutuhkan server ini:</span><input id="keyInput" type="password" placeholder="tempel API_KEY…"><button id="keySave">Simpan</button></div>
+<main>
+  <aside id="sidebar">
+    <h2>💬 SESI CHAT</h2>
+    <button id="newChat">+ CHAT BARU</button>
+    <div id="sessions"></div>
+  </aside>
+  <section>
+    <div id="chat"></div>
+    <div id="typing">⏳ agent lagi mikir / manggil tool…</div>
+    <div id="composer">
+      <input id="input" placeholder="Tanya jadwal kereta, harga pangan, rencana trip…" autocomplete="off">
+      <button id="send">KIRIM</button>
+    </div>
+  </section>
+</main>
+<footer>data live dari NUSANTARA MCP + INTRAM RAG · posisi kereta = simulasi jadwal GAPEKA (bukan GPS resmi KAI)</footer>
+<script>
+const $=s=>document.querySelector(s);
+const chatEl=$('#chat'), input=$('#input'), sendBtn=$('#send');
+let sessionId=sessionStorage.getItem('nwc_session_id')||null;
+let apiKey=sessionStorage.getItem('nwc_api_key')||'';
+let streaming=false;
+
+function headers(extra={}){const h={'Content-Type':'application/json',...extra};if(apiKey)h['X-Api-Key']=apiKey;return h;}
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:headers(opts.headers)});if(r.status===401){$('#keybar').classList.add('on');throw new Error('API key dibutuhkan');}return r;}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function md(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');}
+function addMsg(role,text){const d=document.createElement('div');d.className='msg '+role;d.innerHTML=md(text);chatEl.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight;return d;}
+function addSys(t){addMsg('sys',t);}
+function toolChips(el,names){const w=document.createElement('div');w.className='tools';names.forEach(n=>{const c=document.createElement('span');c.className='toolchip';c.textContent='⚙ '+n;w.appendChild(c);});el.appendChild(w);}
+
+async function loadConfig(){try{const r=await api('/api/config');const c=await r.json();$('#modelBadge').textContent=c.llm_model;$('#healthDot').classList.remove('off');$('#healthText').textContent='online';}catch(e){$('#healthText').textContent='offline?';}}
+async function loadSessions(){try{const r=await api('/api/sessions');const d=await r.json();const box=$('#sessions');box.innerHTML='';d.sessions.forEach(s=>{const el=document.createElement('div');el.className='sess'+(s.id===sessionId?' active':'');el.innerHTML=`<button class="del" title="hapus">×</button><div class="t">${esc(s.title)}</div><div class="m">${s.message_count} pesan · ${esc(s.updated_at.slice(0,10))}</div>`;el.onclick=()=>{sessionId=s.id;sessionStorage.setItem('nwc_session_id',s.id);loadSession(s.id);loadSessions();$('#sidebar').classList.remove('open');};el.querySelector('.del').onclick=async ev=>{ev.stopPropagation();if(!confirm('Hapus sesi ini?'))return;await api('/api/sessions/'+s.id,{method:'DELETE'});if(s.id===sessionId){sessionId=null;sessionStorage.removeItem('nwc_session_id');chatEl.innerHTML='';}loadSessions();};box.appendChild(el);});}catch(e){}}
+async function loadSession(id){chatEl.innerHTML='';const r=await api('/api/sessions/'+id);if(!r.ok)return;const s=await r.json();s.messages.forEach(m=>{if(m.role==='user')addMsg('user',m.content||'');else if(m.role==='assistant'){const el=addMsg('ai',m.content||'');if(m.tool_calls)toolChips(el,m.tool_calls.map(t=>t.function.name));}});}
+
+async function send(){
+  const text=input.value.trim();if(!text||streaming)return;
+  input.value='';addMsg('user',text);sendBtn.disabled=true;streaming=true;$('#typing').classList.add('on');
+  const aiEl=addMsg('ai','');const chipsBox=document.createElement('div');chipsBox.className='tools';aiEl.appendChild(chipsBox);
+  let full='',tools=[];
+  try{
+    const r=await api('/api/chat/stream',{method:'POST',body:JSON.stringify({session_id:sessionId,message:text})});
+    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||('HTTP '+r.status));}
+    const reader=r.body.getReader();const dec=new TextDecoder();let buf='';
+    while(true){const {done,value}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});
+      let i;while((i=buf.indexOf('\n\n'))>=0){const raw=buf.slice(0,i);buf=buf.slice(i+2);
+        // Parse SSE per baris: satu event bisa punya BANYAK baris "data:"
+        // (server memecah teks multi-baris jadi beberapa baris data:).
+        // Prefix "data: " HARUS dibuang dari TIAP baris, lalu digabung "\n".
+        // Parser lama cuma membuang prefix baris pertama — sisanya bocor
+        // mentah ke layar sebagai "data: " di tiap baris jawaban.
+        let ev=null;const dataLines=[];
+        for(const line of raw.split('\n')){
+          if(line.startsWith('event:'))ev=line.slice(6).trim();
+          else if(line.startsWith('data:'))dataLines.push(line.slice(5).replace(/^ /,''));
+          // baris ":" = komentar keep-alive, abaikan
+        }
+        if(!ev)continue;
+        const data=dataLines.join('\n');
+        if(ev==='token'){full+=data;aiEl.childNodes[0].textContent='';aiEl.innerHTML=md(full);aiEl.appendChild(chipsBox);}
+        else if(ev==='tool_start'){const j=JSON.parse(data);const c=document.createElement('span');c.className='toolchip';c.id='tc-'+j.tool;c.textContent='⚙ '+j.tool+'…';chipsBox.appendChild(c);}
+        else if(ev==='tool_done'){const j=JSON.parse(data);const c=document.getElementById('tc-'+j.tool);if(c){c.classList.add(j.ok?'done':'fail');c.textContent='⚙ '+j.tool+(j.ok?' ✓':' ✗');}tools.push(j.tool);}
+        else if(ev==='done'){const j=JSON.parse(data);sessionId=j.session_id;sessionStorage.setItem('nwc_session_id',sessionId);if(j.reply&&!full)aiEl.innerHTML=md(j.reply);}
+        else if(ev==='error'){aiEl.innerHTML=md('❌ '+data);}
+      }}
+    if(!full)aiEl.innerHTML=md('(tidak ada balasan teks)');
+  }catch(e){aiEl.innerHTML=md('❌ '+e.message);}
+  $('#typing').classList.remove('on');sendBtn.disabled=false;streaming=false;loadSessions();
+}
+sendBtn.onclick=send;
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+$('#newChat').onclick=()=>{sessionId=null;sessionStorage.removeItem('nwc_session_id');chatEl.innerHTML='';addSys('Sesi baru. Tanya apa aja — agent akan pakai tool MCP kalau butuh data live.');input.focus();};
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#keySave').onclick=()=>{apiKey=$('#keyInput').value.trim();sessionStorage.setItem('nwc_api_key',apiKey);$('#keybar').classList.remove('on');loadConfig();loadSessions();};
+
+loadConfig();loadSessions();
+if(sessionId)loadSession(sessionId);
+else addSys('Halo! Saya agent NUSANTARA — bisa cek jadwal kereta, kapal, pesawat, harga komoditas, dan tanya basis pengetahuan INTRAM.');
+</script>
+</body>
+</html>
