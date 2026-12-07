@@ -1,0 +1,26 @@
+services:
+  webhook-chat:
+    build: .
+    image: nusantara-webhook-chat:latest
+    container_name: nusantara-webhook-chat
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      DATA_DIR: "/app/data"
+    # Hanya bind ke localhost; akses publik lewat Cloudflare Tunnel (lihat AGENTS.md).
+    ports:
+      - "127.0.0.1:8097:8080"
+    volumes:
+      - ./data:/app/data
+      # Prompt di-mount read-only: edit file ini di VPS lalu recreate
+      # container (deploy.sh) untuk menerapkan, tanpa rebuild image.
+      - ./system-prompt.md:/app/system-prompt.md:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
