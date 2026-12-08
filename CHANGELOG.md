@@ -3,6 +3,25 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.5.3] — 2026-12-08
+
+### Ditambahkan
+
+- Sapaan / pesan pertama kini dibalas perkenalan kemampuan:
+  `system-prompt.md` Bagian 3.6 (baru), 7.0, contoh Bagian 10, dan
+  instruksi final Bagian 11 — sapaan murni ("hai", "halo", "pagi",
+  dll.) atau pesan pertama/init dibalas singkat: rute antarmoda &
+  fasilitas terdekat; transportasi live kereta/kapal/pesawat/bus
+  (BRT/Teman Bus/KSPN/Perintis/AKAP beserta koridor/halte/jenis);
+  komoditas (harga pangan, mineral, pelabuhan perikanan); Kopdes;
+  kebijakan/SOP/FAQ dokumen resmi. Tanpa memanggil tool untuk sapaan
+  murni; sapaan + pertanyaan spesifik langsung dijawab pertanyaannya.
+- Aturan penyebutan sumber (Bagian 3.1): jawaban ke pengguna tidak
+  boleh menyebut nama MCP, nama API, nama server, atau sistem internal
+  lain sebagai sumber informasi — cukup "sumber data yang tersedia".
+  Contoh/pola yang sebelumnya menyebut nama sumber internal ke
+  pengguna diselaraskan; pemetaan tool internal tidak berubah.
+
 ## [0.5.2] — 2026-12-08
 
 ### Ditambahkan
