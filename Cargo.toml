@@ -1,6 +1,6 @@
 [package]
 name = "nusantara-webhook-chat"
-version = "0.5.1"
+version = "0.5.2"
 edition = "2021"
 description = "Webhook AI agent: OpenAI-compatible LLM + MCP tools (NUSANTARA + INTRAM knowledge base)"
 license = "MIT"

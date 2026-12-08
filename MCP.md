@@ -7,7 +7,7 @@ bagaimana agent berbicara dengan mereka, dan bagaimana menambah server baru.
 
 | Prefix | Nama | URL | Auth | Status |
 |---|---|---|---|---|
-| `nmcp` | nusantara-mcp | `https://nmcp.i-o.my.id/mcp` | Tidak ada | Live (v1.6.0) |
+| `nmcp` | nusantara-mcp | `https://nmcp.i-o.my.id/mcp` | Tidak ada | Live (v1.6.3) |
 | `intram` | mcp-rag-intram | `https://mcp-rag-intram.nginovasi.id/mcp` | `Authorization: Bearer <MCP_INTRAM_API_KEY>` | Live |
 
 Keduanya Streamable HTTP (JSON-RPC 2.0 via `POST`, protocol `2025-03-26`).
@@ -16,7 +16,7 @@ URL dan key diatur lewat env (`MCP_NMCP_URL`, `MCP_INTRAM_URL`,
 
 ## NUSANTARA MCP (nmcp) — 26 tool
 
-Diverifikasi live 2026-12-08 via `tools/list` (server `nusantara-mcp v1.6.0`).
+Diverifikasi live 2026-12-08 via `tools/list` (server `nusantara-mcp v1.6.3`).
 Tool transportasi & komoditas Indonesia:
 
 | Tool | Kegunaan |
@@ -42,7 +42,7 @@ Tool transportasi & komoditas Indonesia:
 | `list_bus_services` | 5 layanan bus live MitraDarat FMS (BRT, Teman Bus, KSPN, Perintis, AKAP) |
 | `list_bus_koridor` / `bus_routes` | Daftar koridor (rute) satu layanan bus |
 | `get_live_buses` | Posisi GPS live bus satu koridor (BRT/Teman Bus/KSPN/Perintis) |
-| `get_live_akap` | Posisi GPS live bus AKAP se-Indonesia (bbox + filter plat) |
+| `get_live_akap` | Posisi GPS live bus AKAP se-Indonesia (bbox + filter plat/jenis/PO); hasil menyertakan `jenis`/`jenis_label` (AKAP penumpang atau Barang) dan `po` (selalu null — FMS tidak menyediakan nama PO/perusahaan) |
 | `nearest_transit` | Stasiun/halte/pelabuhan/bandara terdekat |
 | `nusantara_status` | Status backend NUSANTARA |
 
@@ -53,7 +53,9 @@ portal = posisi desa (bukan lokasi gerai), hanya 1.039 titik gerai asli.
 Bus live: MitraDarat FMS via backend NUSANTARA `/api/bus/*`; koordinat
 sudah dikoreksi backend (lat/lon BRT & Teman Bus yang tertukar di API
 mentah sudah diperbaiki); hasil kosong / "Data Not Found" berarti tidak
-ada bus yang sedang live — normal, bukan error.
+ada bus yang sedang live — normal, bukan error. AKAP: `jenis` dari FMS
+(AKAP penumpang / Barang); nama PO/perusahaan tidak disediakan FMS
+(`po: null`) — agent wajib jujur tidak tersedia, tidak menebak dari plat.
 
 ## INTRAM RAG MCP (intram)
 

@@ -3,6 +3,24 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.5.2] — 2026-12-08
+
+### Ditambahkan
+
+- Jawaban bus AKAP kini menyebut jenisnya dan jujur soal PO:
+  `nusantara-mcp v1.6.3` `get_live_akap` mengembalikan
+  `jenis`/`jenis_label` (AKAP = angkutan penumpang antarkota
+  antarprovinsi, atau Barang = angkutan barang) dan `po` yang selalu
+  null karena data FMS tidak menyediakan nama PO/perusahaan/operator
+  (dump mentah 2026-12-08: 1.485 bus, semuanya jenis AKAP, tidak ada
+  field PO sama sekali). `system-prompt.md` (header integrasi, alur
+  Bagian 4.9, pola Bagian 7.10, contoh Bagian 10) kini mewajibkan
+  menyebut jenis AKAP dari data tool dan, bila ditanya PO-nya, menjawab
+  jujur tidak tersedia — dilarang menebak nama PO dari plat nomor atau
+  nomor lambung.
+- `MCP.md`: versi server nmcp v1.6.0 → v1.6.3, baris `get_live_akap`
+  dan catatan data bus dilengkapi jenis + PO null.
+
 ## [0.5.1] — 2026-12-08
 
 ### Diperbaiki
