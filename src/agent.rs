@@ -176,8 +176,12 @@ pub async fn run_agent(
             let args: Value = serde_json::from_str(&call.function.arguments).unwrap_or(Value::Null);
             let result = state.mcp.call(&name, args).await;
             let (ok, text) = match result {
+                // Isi tool bisa berupa payload gagal terstruktur
+                // ({"ok":false,...} / isError) walau JSON-RPC-nya sukses —
+                // chip UI harus menandainya gagal, bukan hijau palsu.
                 Ok(v) => (
-                    true,
+                    v.get("ok").and_then(|x| x.as_bool()) != Some(false)
+                        && v.get("isError").and_then(|x| x.as_bool()) != Some(true),
                     truncate(&serde_json::to_string(&v).unwrap_or_default(), 8000),
                 ),
                 Err(e) => (false, format!("Tool gagal: {e}")),

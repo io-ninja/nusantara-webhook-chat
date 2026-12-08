@@ -686,7 +686,7 @@ dependencies = [
 
 [[package]]
 name = "nusantara-webhook-chat"
-version = "0.2.1"
+version = "0.5.1"
 dependencies = [
  "anyhow",
  "async-stream",

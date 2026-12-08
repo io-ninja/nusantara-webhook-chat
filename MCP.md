@@ -57,10 +57,23 @@ ada bus yang sedang live — normal, bukan error.
 
 ## INTRAM RAG MCP (intram)
 
-Server RAG basis pengetahuan internal (NGINOVASI). Tool-nya **tidak
-di-hardcode** di dokumen ini: agent men-discover daftar tool saat start
-(`GET /api/mcp/tools` menampilkan hasil discovery). Alasannya: tool RAG
-bisa berubah tanpa pemberitahuan, dan discovery adalah sumber kebenaran.
+Server RAG basis pengetahuan internal (NGINOVASI), 2 tool ter-discover
+live 2026-12-08:
+
+| Tool | Kegunaan |
+|---|---|
+| `kb_search` | Pencarian semantik isi dokumen (`query`, opsional `top_k`/`min_score`) |
+| `kb_list_documents` | Daftar dokumen sumber + status indexing (`limit`) |
+
+**Masalah diketahui (2026-12-08):** `kb_search` selalu membalas payload
+`{"ok":false,"error":"403 Forbidden"}` — 10/10 panggilan di sesi chat
+tersimpan dan panggilan JSON-RPC langsung dari VPS — padahal key valid
+(tanpa key server membalas 401) dan `kb_list_documents` berhasil
+(9 dokumen, semua terindeks). Kegagalan ada di hulu server KB (diduga
+provider embedding/vektor atau scope key pencarian), bukan di client
+webhook ini. Sampai admin server INTRAM memperbaikinya, agent menjawab
+jujur bahwa penelusuran isi KB tidak dapat diakses dan menawarkan daftar
+dokumen; isi dokumen tidak dikarang.
 
 ## Cara agent memanggil MCP
 
@@ -88,6 +101,9 @@ bisa berubah tanpa pemberitahuan, dan discovery adalah sumber kebenaran.
 - Server gagal discover: di-skip + warning di log; server lain tetap jalan.
 - `tools/call` gagal: hasilnya berupa pesan error sebagai isi tool message,
   sehingga LLM bisa menjelaskan ke pengguna (BR-13).
+- Payload gagal terstruktur (`{"ok":false,...}` / `isError`) dari server
+  MCP dicatat sebagai warning di log (server, tool, durasi, error ringkas)
+  dan chip tool UI menandainya gagal — tidak lagi tertelan diam-diam.
 - Respons non-JSON / HTTP error: error dipotong 300 karakter pertama dan
   dilaporkan sebagai `anyhow` error (tanpa membocorkan body panjang/key).
 

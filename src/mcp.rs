@@ -170,6 +170,7 @@ impl McpHub {
             .iter()
             .find(|s| s.prefix == prefix)
             .ok_or_else(|| anyhow!("server mcp tidak dikenal: {prefix}"))?;
+        let started = std::time::Instant::now();
         let mut session: Option<String> = None;
         let _ = self
             .rpc(
@@ -183,7 +184,12 @@ impl McpHub {
                 &mut session,
             )
             .await;
-        let result = self
+        // Handshake MCP yang lengkap: initialize -> notifications/initialized
+        // -> tools/call (sebelumnya notifikasi ini dilewati di jalur call).
+        let _ = self
+            .rpc(server, "notifications/initialized", json!({}), &mut session)
+            .await;
+        let result = match self
             .rpc(
                 server,
                 "tools/call",
@@ -191,7 +197,19 @@ impl McpHub {
                 &mut session,
             )
             .await
-            .with_context(|| format!("tools/call {qualified_name}"))?;
+        {
+            Ok(r) => r,
+            Err(e) => {
+                tracing::warn!(
+                    server = prefix,
+                    tool = name,
+                    duration_ms = started.elapsed().as_millis() as u64,
+                    error = %e,
+                    "mcp tool call failed"
+                );
+                return Err(e).with_context(|| format!("tools/call {qualified_name}"));
+            }
+        };
         // result.content: [{type:"text", text:"..."}] — gabung jadi satu Value.
         let mut texts = Vec::new();
         if let Some(content) = result.get("content").and_then(|c| c.as_array()) {
@@ -202,13 +220,41 @@ impl McpHub {
             }
         }
         let joined = texts.join("\n");
-        if joined.trim().is_empty() {
-            return Ok(result);
+        let value = if joined.trim().is_empty() {
+            result
+        } else {
+            match serde_json::from_str::<Value>(&joined) {
+                Ok(v) => v,
+                Err(_) => json!({ "text": joined }),
+            }
+        };
+        // Log ringkas tiap tool-call (tanpa argumen/isi/key) supaya kegagalan
+        // di sisi server MCP — mis. kb_search INTRAM yang membalas
+        // {"ok":false,"error":"403 Forbidden"} sebagai isi tool, bukan error
+        // JSON-RPC — terlihat di log, tidak tertelan diam-diam.
+        let tool_error = value
+            .get("error")
+            .and_then(|e| e.as_str())
+            .map(|e| e.chars().take(120).collect::<String>());
+        let ok = value.get("ok").and_then(|v| v.as_bool()) != Some(false)
+            && value.get("isError").and_then(|v| v.as_bool()) != Some(true);
+        if ok {
+            tracing::info!(
+                server = prefix,
+                tool = name,
+                duration_ms = started.elapsed().as_millis() as u64,
+                "mcp tool call ok"
+            );
+        } else {
+            tracing::warn!(
+                server = prefix,
+                tool = name,
+                duration_ms = started.elapsed().as_millis() as u64,
+                error = tool_error.as_deref().unwrap_or("ok:false"),
+                "mcp tool call returned failure payload"
+            );
         }
-        match serde_json::from_str::<Value>(&joined) {
-            Ok(v) => Ok(v),
-            Err(_) => Ok(json!({ "text": joined })),
-        }
+        Ok(value)
     }
 
     /// Satu request JSON-RPC. Menangani dua bentuk respons Streamable HTTP:

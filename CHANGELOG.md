@@ -3,6 +3,36 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.5.1] — 2026-12-08
+
+### Diperbaiki
+
+- Diagnosis basis pengetahuan INTRAM: webhook chat tidak bisa menjawab
+  isi KB karena `intram__kb_search` di server INTRAM
+  (`mcp-rag-intram.nginovasi.id`) selalu membalas payload gagal
+  `{"ok":false,"error":"403 Forbidden"}` (10/10 panggilan di sesi
+  tersimpan + panggilan langsung dari VPS, ~0,14 detik), padahal auth
+  valid (tanpa key = 401) dan `intram__kb_list_documents` berhasil
+  (9 dokumen terindeks). Jadi kegagalannya di hulu server KB (diduga
+  provider embedding/vektor atau scope key untuk pencarian) — bukan di
+  client webhook, prompt, atau parsing hasil. Perbaikan isi KB menunggu
+  admin server INTRAM; yang diperbaiki di sini sisi webhook-nya:
+  - `system-prompt.md`: nama tool KB dieksplisitkan
+    (`intram__kb_search` / `intram__kb_list_documents`; sebelumnya cuma
+    `intram__*` dan `kb_list_documents` keliru masuk daftar tool yang
+    "tidak ada"), topik kebijakan/SOP/FAQ/dokumen resmi ditegaskan dalam
+    cakupan (Bagian 3.2), dan alur Bagian 4.8 kini membedakan
+    `found:false` (materi tidak ada) vs `ok:false` (penelusuran gagal:
+    coba sekali query lebih sederhana, lalu jujur tidak dapat diakses +
+    tawarkan daftar dokumen, jangan mengarang isi).
+  - `src/mcp.rs`: jalur `tools/call` kini mengirim
+    `notifications/initialized` setelah `initialize` (handshake MCP
+    lengkap), dan setiap tool-call dicatat di log (server, tool, durasi,
+    ok/gagal + pesan error ringkas; tanpa argumen/isi/key) — sebelumnya
+    kegagalan `ok:false` tertelan tanpa jejak di log.
+  - `src/agent.rs`: chip tool di UI kini menandai gagal untuk payload
+    `{"ok":false}` / `isError`, bukan hijau palsu.
+
 ## [0.5.0] — 2026-12-08
 
 ### Ditambahkan
