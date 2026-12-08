@@ -1,6 +1,6 @@
 # VERSION — NUSANTARA Webhook Chat
 
-**Versi saat ini: 0.4.0** (2026-12-08)
+**Versi saat ini: 0.5.0** (2026-12-08)
 
 ## Skema
 

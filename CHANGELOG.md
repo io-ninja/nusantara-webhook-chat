@@ -3,6 +3,18 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.5.0] — 2026-12-08
+
+### Ditambahkan
+
+- Percakapan lanjutan kini nyambung ke cakupan sebelumnya: `system-prompt.md`
+  menegaskan pertanyaan lanjutan tanpa lokasi baru memakai cakupan dari
+  histori (bukan angka nasional), didukung `kopdes_summary` di
+  `nusantara-mcp v1.6.1` yang kini bisa difilter `provinsi`/`kabupaten`/
+  `kecamatan` (rekap satu wilayah: total, beroperasi, total omzet +
+  transaksi). Sebelumnya agent menjawab angka nasional untuk pertanyaan
+  lanjutan soal satu kabupaten karena tool hanya bisa rekap nasional.
+
 ## [0.4.0] — 2026-12-08
 
 ### Ditambahkan

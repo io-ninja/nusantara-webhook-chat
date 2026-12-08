@@ -37,7 +37,7 @@ Tool transportasi & komoditas Indonesia:
 | `commodity_polygons` | Poligon komoditas (ArcGIS, live) |
 | `commodity_summary` | Ringkasan komoditas satu tempat |
 | `search_kopdes` | Cari Koperasi Desa Merah Putih (nama/desa/kecamatan/kabupaten/provinsi) |
-| `kopdes_summary` | Rekap Kopdes nasional & per provinsi |
+| `kopdes_summary` | Rekap Kopdes: nasional, atau satu provinsi/kabupaten/kecamatan (total, beroperasi, total omzet + transaksi) |
 | `kopdes_near` | Kopdes terdekat dari koordinat |
 | `list_bus_services` | 5 layanan bus live MitraDarat FMS (BRT, Teman Bus, KSPN, Perintis, AKAP) |
 | `list_bus_koridor` / `bus_routes` | Daftar koridor (rute) satu layanan bus |

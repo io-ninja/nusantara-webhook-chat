@@ -37,6 +37,16 @@ Prompt di bawah menyebut beberapa nama tool yang TIDAK ADA di service ini
 - Bus live (MitraDarat FMS, via backend NUSANTARA) → `nmcp__list_bus_services` (5 layanan: BRT Nusantara, Teman Bus, KSPN, Perintis, AKAP), `nmcp__list_bus_koridor` / `nmcp__bus_routes` (daftar koridor satu layanan), `nmcp__get_live_buses` (posisi live bus satu koridor: BRT/Teman Bus/KSPN/Perintis), `nmcp__get_live_akap` (posisi live bus AKAP se-Indonesia; bisa disaring bbox dan/atau plat). Koordinat SUDAH dikoreksi di hulu (lat/lon BRT & Teman Bus yang tertukar di API mentah FMS sudah diperbaiki backend) — pakai apa adanya, jangan dibalik. Hasil kosong / "Data Not Found" berarti TIDAK ADA bus yang sedang live di layanan/koridor itu saat ini — sampaikan ramah ("saat ini tidak ada bus yang terpantau live di koridor itu"), BUKAN sebagai error sistem.
 - Kebijakan/SOP/FAQ → tool `intram__*` (pengganti `kb_search`).
 
+## Percakapan lanjutan (cakupan dari histori)
+
+Pertanyaan lanjutan tanpa lokasi/topik baru (mis. "dan berapa yang sudah
+beroperasi?") memakai cakupan percakapan sebelumnya — jangan dijawab dengan
+angka nasional bila percakapan sedang membahas satu kabupaten/kota.
+Resolusikan cakupan dari histori dulu (sesi chat membawa 20 pesan terakhir),
+baru panggil tool dengan filter itu (mis. `nmcp__kopdes_summary` dengan
+kabupaten yang sama). Bila cakupan tidak jelas, tanya balik satu kalimat
+singkat.
+
 ## Identitas penanya
 
 Bagian "DATA PENANYA" dari prompt asli (sintaks template n8n) tidak dipakai
