@@ -3,6 +3,49 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.4.0] — 2026-12-08
+
+### Ditambahkan
+
+- Agent kini dapat menjawab pertanyaan bus live (MitraDarat FMS, via
+  `nusantara-mcp v1.6.0`): `system-prompt.md` memasukkan bus live ke
+  cakupan topik (Bagian 3.2) dan ke daftar tugas (Bagian 1), memetakan 4
+  tool baru (`nmcp__list_bus_services`, `nmcp__list_bus_koridor` /
+  `nmcp__bus_routes`, `nmcp__get_live_buses`, `nmcp__get_live_akap`) di
+  header integrasi, dan menambah alur jawab bus live (Bagian 4.9) +
+  pola respons (Bagian 7.10) + contoh (Bagian 10). Koordinat sudah
+  dikoreksi di hulu (lat/lon BRT & Teman Bus yang tertukar di API mentah
+  sudah diperbaiki backend); hasil kosong / "Data Not Found" berarti
+  tidak ada bus yang sedang live — disampaikan ramah, bukan sebagai
+  error.
+- Pertanyaan Kopdes ditegaskan lagi sebagai DALAM CAKUPAN lewat alur
+  jawab sendiri (Bagian 4.10) + pola respons (Bagian 7.11) + contoh
+  (Bagian 10) — sebelumnya Kopdes sempat ditolak sebagai "di luar
+  cakupan layanan" sebelum v0.3.0.
+- `MCP.md`: daftar tool nmcp 21 → 26, versi server v1.5.0 → v1.6.0,
+  plus catatan data bus live.
+
+### Diperbaiki
+
+- `VERSION.md`: isi badan yang masih menyebut `0.2.1` (header sudah
+  `0.3.0`) diselaraskan ke versi berjalan; riwayat dilengkapi entry
+  `0.3.0`.
+
+## [0.3.0] — 2026-12-08
+
+### Ditambahkan
+
+- Agent kini dapat menjawab pertanyaan Koperasi Desa Merah Putih (Kopdes):
+  `system-prompt.md` memasukkan Kopdes ke cakupan topik (sebelumnya ditolak
+  sebagai "di luar cakupan layanan") dan memetakan 3 tool baru dari
+  `nusantara-mcp v1.5.0` (`nmcp__search_kopdes`, `nmcp__kopdes_summary`,
+  `nmcp__kopdes_near`) — data snapshot SIMKOPDES 13 Agu 2026 (83.308 kopdes,
+  38 provinsi), dengan catatan kejujuran: titik portal = posisi desa (bukan
+  lokasi gerai), hanya 1.039 titik gerai asli. Tool baru muncul otomatis
+  lewat discovery MCP (tanpa perubahan kode); container perlu restart agar
+  cache discovery diperbarui.
+- `MCP.md`: daftar tool nmcp 18 → 21, plus catatan data Kopdes.
+
 ## [0.2.1] — 2026-12-07
 
 ### Diperbaiki

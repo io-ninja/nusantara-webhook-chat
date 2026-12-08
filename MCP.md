@@ -7,16 +7,16 @@ bagaimana agent berbicara dengan mereka, dan bagaimana menambah server baru.
 
 | Prefix | Nama | URL | Auth | Status |
 |---|---|---|---|---|
-| `nmcp` | nusantara-mcp | `https://nmcp.i-o.my.id/mcp` | Tidak ada | Live (v1.4.0) |
+| `nmcp` | nusantara-mcp | `https://nmcp.i-o.my.id/mcp` | Tidak ada | Live (v1.6.0) |
 | `intram` | mcp-rag-intram | `https://mcp-rag-intram.nginovasi.id/mcp` | `Authorization: Bearer <MCP_INTRAM_API_KEY>` | Live |
 
 Keduanya Streamable HTTP (JSON-RPC 2.0 via `POST`, protocol `2025-03-26`).
 URL dan key diatur lewat env (`MCP_NMCP_URL`, `MCP_INTRAM_URL`,
 `MCP_INTRAM_API_KEY`) — lihat REQUIREMENTS.md.
 
-## NUSANTARA MCP (nmcp) — 18 tool
+## NUSANTARA MCP (nmcp) — 26 tool
 
-Diverifikasi live 2026-12-07 via `tools/list` (server `nusantara-mcp v1.4.0`).
+Diverifikasi live 2026-12-08 via `tools/list` (server `nusantara-mcp v1.6.0`).
 Tool transportasi & komoditas Indonesia:
 
 | Tool | Kegunaan |
@@ -36,11 +36,24 @@ Tool transportasi & komoditas Indonesia:
 | `search_commodity_datasets` | Dataset komoditas, 79 entri |
 | `commodity_polygons` | Poligon komoditas (ArcGIS, live) |
 | `commodity_summary` | Ringkasan komoditas satu tempat |
+| `search_kopdes` | Cari Koperasi Desa Merah Putih (nama/desa/kecamatan/kabupaten/provinsi) |
+| `kopdes_summary` | Rekap Kopdes nasional & per provinsi |
+| `kopdes_near` | Kopdes terdekat dari koordinat |
+| `list_bus_services` | 5 layanan bus live MitraDarat FMS (BRT, Teman Bus, KSPN, Perintis, AKAP) |
+| `list_bus_koridor` / `bus_routes` | Daftar koridor (rute) satu layanan bus |
+| `get_live_buses` | Posisi GPS live bus satu koridor (BRT/Teman Bus/KSPN/Perintis) |
+| `get_live_akap` | Posisi GPS live bus AKAP se-Indonesia (bbox + filter plat) |
 | `nearest_transit` | Stasiun/halte/pelabuhan/bandara terdekat |
 | `nusantara_status` | Status backend NUSANTARA |
 
 Catatan data: jadwal kereta dari GAPEKA (simulasi); harga pangan terakhir
 2026-11-15 (data WFP); tarif selalu null (GTFS tidak punya data tarif).
+Kopdes: snapshot SIMKOPDES 13 Agu 2026 (83.308 kopdes, 38 provinsi); titik
+portal = posisi desa (bukan lokasi gerai), hanya 1.039 titik gerai asli.
+Bus live: MitraDarat FMS via backend NUSANTARA `/api/bus/*`; koordinat
+sudah dikoreksi backend (lat/lon BRT & Teman Bus yang tertukar di API
+mentah sudah diperbaiki); hasil kosong / "Data Not Found" berarti tidak
+ada bus yang sedang live — normal, bukan error.
 
 ## INTRAM RAG MCP (intram)
 
