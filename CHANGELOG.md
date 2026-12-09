@@ -3,6 +3,18 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.6.1] — 2026-12-09
+
+### Diubah
+
+- `system-prompt.md` blok [Konteks Command Center]: pertanyaan tentang
+  angka di layar pengguna dijawab dari `ringkasan` konteks; selisih dengan
+  total hasil tool dijelaskan sebagai jalur/waktu ambil berbeda, bukan
+  kesalahan.
+- Catatan "mode simulasi" hanya disebut bila jawaban memakai nilai
+  simulasi. Uji lokal 9 Des 2026: agent menambahkannya pada jawaban
+  cuaca, kapal, dan berita yang tidak memakai data simulasi.
+
 ## [0.6.0] — 2026-12-09
 
 ### Ditambahkan
