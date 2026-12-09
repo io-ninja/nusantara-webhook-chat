@@ -3,6 +3,13 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.6.3] — 2026-12-09
+
+### Diubah
+
+- `system-prompt.md` dan `MCP.md`: layer Geoportal jalur kereta api (Relka,
+  baru di djitm; total 12 layer).
+
 ## [0.6.2] — 2026-12-09
 
 ### Diubah

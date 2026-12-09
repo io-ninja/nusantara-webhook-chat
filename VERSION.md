@@ -1,6 +1,6 @@
 # VERSION — NUSANTARA Webhook Chat
 
-**Versi saat ini: 0.6.2** (2026-12-09)
+**Versi saat ini: 0.6.3** (2026-12-09)
 
 ## Skema
 
@@ -14,14 +14,15 @@ Semantic Versioning (`MAJOR.MINOR.PATCH`):
 
 Versi tercatat di tiga tempat yang harus selalu sama:
 
-1. `Cargo.toml` — `version = "0.6.2"`
-2. `CHANGELOG.md` — entry `[0.6.2]`
-3. File ini — `0.6.2`
+1. `Cargo.toml` — `version = "0.6.3"`
+2. `CHANGELOG.md` — entry `[0.6.3]`
+3. File ini — `0.6.3`
 
 ## Riwayat
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.6.3 | 2026-12-09 | Geoportal 12 layer: jalur kereta api (Relka) di prompt dan `MCP.md`; nmcp v1.7.2 |
 | 0.6.2 | 2026-12-09 | Dok: `MCP.md` jumlah sumber data Command Center (40, +VTMS Navidok); nmcp v1.7.1 |
 | 0.6.1 | 2026-12-09 | Konteks Command Center: angka layar dijawab dari `ringkasan`; catatan simulasi hanya bila jawaban memakai data simulasi |
 | 0.6.0 | 2026-12-09 | Asisten Nusantara Command Center: 7 tool `cc_*` (nmcp v1.7.0), aturan blok [Konteks Command Center] dan penanda aksi `[[…]]` |

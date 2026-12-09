@@ -63,7 +63,7 @@ ada di tool live lain:
   dicari koordinatnya dulu lewat `nmcp__geocode_place`, `nmcp__get_ports` atau
   `nmcp__get_airports`). Selalu sebut ini model cuaca, bukan peringatan resmi
   BMKG; untuk peringatan dini resmi cari berita kategori `cuaca`.
-- Geoportal (bandara, ruang udara, alur pelayaran, pelabuhan laut/SDP, sarana
+- Geoportal (bandara, ruang udara, alur pelayaran, jalur kereta api, pelabuhan laut/SDP, sarana
   bantu navigasi, stasiun, terminal bus/barang/khusus) →
   `nmcp__cc_geoportal_layers` lalu `nmcp__cc_geoportal_features` dengan bbox
   wilayah yang ditanya.
