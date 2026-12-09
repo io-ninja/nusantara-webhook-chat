@@ -3,6 +3,13 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.6.2] — 2026-12-09
+
+### Diubah
+
+- `MCP.md`: `cc_data_sources` kini 40 sumber data (djitm menambah VTMS
+  Navidok); deskripsi tool di nmcp v1.7.1 tidak lagi menyebut jumlah tetap.
+
 ## [0.6.1] — 2026-12-09
 
 ### Diubah

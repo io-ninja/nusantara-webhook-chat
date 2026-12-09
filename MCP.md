@@ -49,7 +49,7 @@ Tool transportasi & komoditas Indonesia:
 | `cc_news` | Berita transportasi/logistik Command Center (23 feed) |
 | `cc_weather` | Cuaca saat ini (Open-Meteo) di satu koordinat |
 | `cc_geoportal_layers` / `cc_geoportal_features` | Layer Geoportal Kemenhub dan fiturnya dalam bbox |
-| `cc_data_sources` | Status 39 sumber data Command Center + atribusi |
+| `cc_data_sources` | Status semua sumber data Command Center (40 per 2026-12-09, termasuk VTMS Navidok) + atribusi |
 | `cc_oncall_network` | On Call · Jaringan Distribusi (snapshot publik) |
 | `cc_guide` | Panduan fitur, metrik, status, kesegaran data Command Center |
 
