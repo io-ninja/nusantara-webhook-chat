@@ -1,6 +1,6 @@
 # VERSION — NUSANTARA Webhook Chat
 
-**Versi saat ini: 0.5.3** (2026-12-08)
+**Versi saat ini: 0.6.0** (2026-12-09)
 
 ## Skema
 
@@ -14,14 +14,15 @@ Semantic Versioning (`MAJOR.MINOR.PATCH`):
 
 Versi tercatat di tiga tempat yang harus selalu sama:
 
-1. `Cargo.toml` — `version = "0.5.3"`
-2. `CHANGELOG.md` — entry `[0.5.3]`
-3. File ini — `0.5.3`
+1. `Cargo.toml` — `version = "0.6.0"`
+2. `CHANGELOG.md` — entry `[0.6.0]`
+3. File ini — `0.6.0`
 
 ## Riwayat
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.6.0 | 2026-12-09 | Asisten Nusantara Command Center: 7 tool `cc_*` (nmcp v1.7.0), aturan blok [Konteks Command Center] dan penanda aksi `[[…]]` |
 | 0.5.3 | 2026-12-08 | Sapaan/pesan pertama: perkenalan kemampuan singkat dari "sumber data" tanpa menyebut nama MCP/API/sistem internal |
 | 0.5.2 | 2026-12-08 | Jawaban AKAP menyebut jenis (penumpang/barang) dari tool + PO jujur tidak tersedia dari FMS (nmcp v1.6.3) |
 | 0.5.1 | 2026-12-08 | Diagnosis KB INTRAM: `kb_search` 403 di hulu; prompt nama tool eksplisit + bedakan found:false vs ok:false, log tool-call, chip gagal jujur |

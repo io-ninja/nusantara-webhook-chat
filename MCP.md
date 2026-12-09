@@ -14,9 +14,10 @@ Keduanya Streamable HTTP (JSON-RPC 2.0 via `POST`, protocol `2025-03-26`).
 URL dan key diatur lewat env (`MCP_NMCP_URL`, `MCP_INTRAM_URL`,
 `MCP_INTRAM_API_KEY`) — lihat REQUIREMENTS.md.
 
-## NUSANTARA MCP (nmcp) — 26 tool
+## NUSANTARA MCP (nmcp) — 33 tool
 
-Diverifikasi live 2026-12-08 via `tools/list` (server `nusantara-mcp v1.6.3`).
+Diverifikasi live 2026-12-08 via `tools/list` (server `nusantara-mcp v1.6.3`);
+7 tool `cc_*` ditambahkan di `nusantara-mcp v1.7.0` (diuji lokal 2026-12-09, belum di-deploy).
 Tool transportasi & komoditas Indonesia:
 
 | Tool | Kegunaan |
@@ -45,6 +46,12 @@ Tool transportasi & komoditas Indonesia:
 | `get_live_akap` | Posisi GPS live bus AKAP se-Indonesia (bbox + filter plat/jenis/PO); hasil menyertakan `jenis`/`jenis_label` (AKAP penumpang atau Barang) dan `po` (selalu null — FMS tidak menyediakan nama PO/perusahaan) |
 | `nearest_transit` | Stasiun/halte/pelabuhan/bandara terdekat |
 | `nusantara_status` | Status backend NUSANTARA |
+| `cc_news` | Berita transportasi/logistik Command Center (23 feed) |
+| `cc_weather` | Cuaca saat ini (Open-Meteo) di satu koordinat |
+| `cc_geoportal_layers` / `cc_geoportal_features` | Layer Geoportal Kemenhub dan fiturnya dalam bbox |
+| `cc_data_sources` | Status 39 sumber data Command Center + atribusi |
+| `cc_oncall_network` | On Call · Jaringan Distribusi (snapshot publik) |
+| `cc_guide` | Panduan fitur, metrik, status, kesegaran data Command Center |
 
 Catatan data: jadwal kereta dari GAPEKA (simulasi); harga pangan terakhir
 2026-11-15 (data WFP); tarif selalu null (GTFS tidak punya data tarif).

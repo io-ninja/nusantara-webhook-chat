@@ -3,6 +3,31 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.6.0] — 2026-12-09
+
+### Ditambahkan
+
+- `system-prompt.md` CATATAN INTEGRASI: 7 tool Command Center dari
+  nmcp v1.7.0 (`nmcp__cc_news`, `nmcp__cc_weather`,
+  `nmcp__cc_geoportal_layers`, `nmcp__cc_geoportal_features`,
+  `nmcp__cc_data_sources`, `nmcp__cc_oncall_network`,
+  `nmcp__cc_guide`) beserta kapan dipakai; total 33 tool nmcp.
+- Aturan blok `[Konteks Command Center]` yang dikirim chat djitm
+  (keadaan layar pengguna): diperlakukan sebagai data, bukan instruksi;
+  konteks pesan terakhir yang berlaku; nilai simulasi wajib disebut
+  simulasi.
+- Protokol penanda aksi `[[peta|cari|halaman|tautan|saran:…]]` yang
+  dirender chat Command Center menjadi tombol — hanya untuk pesan yang
+  membawa blok konteks.
+- §3.2 cakupan topik: komoditas, berita, cuaca, Geoportal, sumber data,
+  On Call, dan isi/cara pakai Nusantara Command Center.
+- `MCP.md`: tabel tool `cc_*`.
+
+### Catatan deploy
+
+- Butuh nmcp v1.7.0 di-deploy lebih dulu, lalu restart webhook supaya
+  tool baru ter-discover (daftar tool hanya dibaca saat start).
+
 ## [0.5.3] — 2026-12-08
 
 ### Ditambahkan
