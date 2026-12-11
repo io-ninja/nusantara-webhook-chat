@@ -3,6 +3,16 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.8.0] — 2026-12-12
+
+### Ditambahkan
+
+- `system-prompt.md` (Pantau Mudik): penanda `[[rute:RUTE_ID|Lihat rute di
+  peta]]` setelah jawaban rute. `rute_id` berasal dari hasil
+  `nmcp__plan_trip` (nusantara-mcp v2.2.0); tombolnya di `/mudik` djitm
+  menggambar garis rute di peta. Maksimal 2 per jawaban, hanya di profil
+  mudik, berlaku 2 jam.
+
 ## [0.7.0] — 2026-12-12
 
 ### Ditambahkan

@@ -21,7 +21,9 @@ Diverifikasi live 2026-12-08 via `tools/list` (server `nusantara-mcp v1.6.3`);
 `nusantara-mcp v2.1.0` (diuji lokal 2026-12-12 ke djitm produksi, belum
 di-deploy). Sejak 11 Des 2026 endpoint data djitm butuh cookie sesi peta;
 nmcp v2.1.0 mengambilnya sendiri (live v1.7.3 mendapat 401 untuk `cc_*`
-selain On Call sampai v2.1.0 di-deploy).
+selain On Call sampai v2.1.0 di-deploy). Sejak `nusantara-mcp v2.2.0`
+`plan_trip` memberi `rute_id` per perjalanan; geometrinya diambil djitm
+lewat `GET /rute/{id}` untuk penanda `[[rute:ID]]` di `/mudik`.
 Tool transportasi & komoditas Indonesia:
 
 | Tool | Kegunaan |
@@ -33,7 +35,7 @@ Tool transportasi & komoditas Indonesia:
 | `search_trains` | Cari kereta dari jadwal GAPEKA |
 | `get_train` | Detail satu kereta + jadwal |
 | `get_live_trains` / `get_live_train` | Kereta dengan GPS live (168Railway) |
-| `plan_trip` | Rencana perjalanan multi-moda (MOTIS) |
+| `plan_trip` | Rencana perjalanan multi-moda (MOTIS); tiap perjalanan membawa `rute_id` (2 jam, v2.2.0) |
 | `geocode_place` | Geocode tempat (MOTIS → Photon → Nominatim) |
 | `search_food_prices` | Harga pangan, 223 pasar WFP |
 | `search_minerals` | Data mineral, 2.509 entri |

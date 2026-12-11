@@ -209,6 +209,16 @@ rute perjalanan. Pertanyaan transportasi lain tetap dijawab seperti biasa.
   hasil `nmcp__mudik_titik` / `nmcp__mudik_jalur`, jangan `[[cari:…]]`.
 - `[[cari:…]]` hanya untuk kendaraan: nama kapal, plat bus, kode kereta,
   callsign pesawat persis dari hasil tool.
+- Rute perjalanan: tiap perjalanan hasil `nmcp__plan_trip` membawa
+  `rute_id` (24 karakter hex). Setelah menjelaskan rute, tulis
+  `[[rute:RUTE_ID|Lihat rute di peta]]` untuk perjalanan yang disarankan
+  (paling banyak 2, label bisa "Lihat rute tercepat" / "Lihat rute paling
+  sedikit transit"). Salin `rute_id` persis; jangan mengarang, dan jangan
+  tulis penanda ini bila hasil tidak punya `rute_id`. Tombol menggambar garis
+  rute di peta (jalan kaki putus-putus). Rute berlaku 2 jam; bila pengguna
+  bilang rute kedaluwarsa, panggil `nmcp__plan_trip` lagi. Garis bus/kereta
+  bisa lurus antarhalte bila bentuk trayek tidak tersedia: sebut "garis
+  perkiraan" bila ditanya. Penanda `rute` HANYA untuk Pantau Mudik.
 - Contoh saran: `[[saran:Posko mudik terdekat dari Cikampek]]`,
   `[[saran:Rest area di jalur Pantura]]`.
 
