@@ -14,10 +14,14 @@ Keduanya Streamable HTTP (JSON-RPC 2.0 via `POST`, protocol `2025-03-26`).
 URL dan key diatur lewat env (`MCP_NMCP_URL`, `MCP_INTRAM_URL`,
 `MCP_INTRAM_API_KEY`) — lihat REQUIREMENTS.md.
 
-## NUSANTARA MCP (nmcp) — 33 tool
+## NUSANTARA MCP (nmcp) — 35 tool
 
 Diverifikasi live 2026-12-08 via `tools/list` (server `nusantara-mcp v1.6.3`);
-7 tool `cc_*` ditambahkan di `nusantara-mcp v1.7.0` (diuji lokal 2026-12-09, belum di-deploy).
+7 tool `cc_*` ditambahkan di `nusantara-mcp v1.7.0`; 2 tool `mudik_*` di
+`nusantara-mcp v2.1.0` (diuji lokal 2026-12-12 ke djitm produksi, belum
+di-deploy). Sejak 11 Des 2026 endpoint data djitm butuh cookie sesi peta;
+nmcp v2.1.0 mengambilnya sendiri (live v1.7.3 mendapat 401 untuk `cc_*`
+selain On Call sampai v2.1.0 di-deploy).
 Tool transportasi & komoditas Indonesia:
 
 | Tool | Kegunaan |
@@ -52,6 +56,8 @@ Tool transportasi & komoditas Indonesia:
 | `cc_data_sources` | Status semua sumber data Command Center (40 per 2026-12-09, termasuk VTMS Navidok) + atribusi |
 | `cc_oncall_network` | On Call · Jaringan Distribusi (snapshot publik) |
 | `cc_guide` | Panduan fitur, metrik, status, kesegaran data Command Center |
+| `mudik_jalur` | Jalur mudik Pantau Mudik (Kemenhub/Ditjen Hubdat): asal-tujuan, waktu tempuh, jarak, titik awal/akhir, bbox, jumlah titik layanan per kategori |
+| `mudik_titik` | Titik layanan mudik (posko, rest area, terminal, bengkel siaga, rawan kecelakaan, buffer zone, SPBU, SPKLU): rekap, atau cari per nama/kategori/jalur/terdekat |
 
 Catatan data: jadwal kereta dari GAPEKA (simulasi); harga pangan terakhir
 2026-11-15 (data WFP); tarif selalu null (GTFS tidak punya data tarif).

@@ -3,6 +3,23 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.7.0] — 2026-12-12
+
+### Ditambahkan
+
+- `system-prompt.md`: bagian Pantau Mudik untuk chat halaman `/mudik`
+  djitm (konteks `"profil": "mudik"`): cakupan, 2 tool baru nmcp v2.1.0
+  (`nmcp__mudik_jalur`, `nmcp__mudik_titik`) dan kapan dipakai, daftar
+  fitur halaman (layer pohon jalur/kategori, SPBU/SPKLU mati bawaan,
+  Bagikan QR, Statistik/Alert khusus petugas internal, aturan alert), fitur
+  Command Center yang tidak ada di `/mudik`, dan penanda aksi khusus
+  (`halaman` hanya `map`; titik layanan pakai `peta`, bukan `cari`).
+  Total 35 tool nmcp.
+
+### Diubah
+
+- `MCP.md`: 35 tool; catatan cookie sesi peta djitm (nmcp v2.1.0).
+
 ## [0.6.3] — 2026-12-09
 
 ### Diubah

@@ -1,6 +1,6 @@
 # VERSION — NUSANTARA Webhook Chat
 
-**Versi saat ini: 0.6.3** (2026-12-09)
+**Versi saat ini: 0.7.0** (2026-12-12)
 
 ## Skema
 
@@ -14,14 +14,15 @@ Semantic Versioning (`MAJOR.MINOR.PATCH`):
 
 Versi tercatat di tiga tempat yang harus selalu sama:
 
-1. `Cargo.toml` — `version = "0.6.3"`
-2. `CHANGELOG.md` — entry `[0.6.3]`
-3. File ini — `0.6.3`
+1. `Cargo.toml` — `version = "0.7.0"`
+2. `CHANGELOG.md` — entry `[0.7.0]`
+3. File ini — `0.7.0`
 
 ## Riwayat
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.7.0 | 2026-12-12 | Pantau Mudik (`/mudik`): prompt profil mudik + tool `mudik_jalur`/`mudik_titik` (nmcp v2.1.0) |
 | 0.6.3 | 2026-12-09 | Geoportal 12 layer: jalur kereta api (Relka) di prompt dan `MCP.md`; nmcp v1.7.2 |
 | 0.6.2 | 2026-12-09 | Dok: `MCP.md` jumlah sumber data Command Center (40, +VTMS Navidok); nmcp v1.7.1 |
 | 0.6.1 | 2026-12-09 | Konteks Command Center: angka layar dijawab dari `ringkasan`; catatan simulasi hanya bila jawaban memakai data simulasi |
