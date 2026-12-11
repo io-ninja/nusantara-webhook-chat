@@ -1,6 +1,6 @@
 # VERSION — NUSANTARA Webhook Chat
 
-**Versi saat ini: 0.8.0** (2026-12-12)
+**Versi saat ini: 0.9.0** (2026-12-12)
 
 ## Skema
 
@@ -14,14 +14,15 @@ Semantic Versioning (`MAJOR.MINOR.PATCH`):
 
 Versi tercatat di tiga tempat yang harus selalu sama:
 
-1. `Cargo.toml` — `version = "0.8.0"`
-2. `CHANGELOG.md` — entry `[0.8.0]`
-3. File ini — `0.8.0`
+1. `Cargo.toml` — `version = "0.9.0"`
+2. `CHANGELOG.md` — entry `[0.9.0]`
+3. File ini — `0.9.0`
 
 ## Riwayat
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.9.0 | 2026-12-12 | Komoditas dan Kopdes dikeluarkan dari prompt (tool disembunyikan di nmcp v2.3.0) |
 | 0.8.0 | 2026-12-12 | Penanda `[[rute:ID]]` di Pantau Mudik: garis rute `plan_trip` di peta (nmcp v2.2.0) |
 | 0.7.0 | 2026-12-12 | Pantau Mudik (`/mudik`): prompt profil mudik + tool `mudik_jalur`/`mudik_titik` (nmcp v2.1.0) |
 | 0.6.3 | 2026-12-09 | Geoportal 12 layer: jalur kereta api (Relka) di prompt dan `MCP.md`; nmcp v1.7.2 |

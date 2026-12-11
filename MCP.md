@@ -14,7 +14,11 @@ Keduanya Streamable HTTP (JSON-RPC 2.0 via `POST`, protocol `2025-03-26`).
 URL dan key diatur lewat env (`MCP_NMCP_URL`, `MCP_INTRAM_URL`,
 `MCP_INTRAM_API_KEY`) — lihat REQUIREMENTS.md.
 
-## NUSANTARA MCP (nmcp) — 35 tool
+## NUSANTARA MCP (nmcp) — 26 tool
+
+Sejak `nusantara-mcp v2.3.0` 9 tool komoditas dan Kopdes (dicoret di
+tabel) disembunyikan: tidak muncul di `tools/list` dan tidak disebut di
+`system-prompt.md`. Kodenya masih ada di nmcp (`server::HIDDEN`).
 
 Diverifikasi live 2026-12-08 via `tools/list` (server `nusantara-mcp v1.6.3`);
 7 tool `cc_*` ditambahkan di `nusantara-mcp v1.7.0`; 2 tool `mudik_*` di
@@ -37,15 +41,15 @@ Tool transportasi & komoditas Indonesia:
 | `get_live_trains` / `get_live_train` | Kereta dengan GPS live (168Railway) |
 | `plan_trip` | Rencana perjalanan multi-moda (MOTIS); tiap perjalanan membawa `rute_id` (2 jam, v2.2.0) |
 | `geocode_place` | Geocode tempat (MOTIS → Photon → Nominatim) |
-| `search_food_prices` | Harga pangan, 223 pasar WFP |
-| `search_minerals` | Data mineral, 2.509 entri |
-| `search_fishing_ports` | Pelabuhan perikanan, 538 entri |
-| `search_commodity_datasets` | Dataset komoditas, 79 entri |
-| `commodity_polygons` | Poligon komoditas (ArcGIS, live) |
-| `commodity_summary` | Ringkasan komoditas satu tempat |
-| `search_kopdes` | Cari Koperasi Desa Merah Putih (nama/desa/kecamatan/kabupaten/provinsi) |
-| `kopdes_summary` | Rekap Kopdes: nasional, atau satu provinsi/kabupaten/kecamatan (total, beroperasi, total omzet + transaksi) |
-| `kopdes_near` | Kopdes terdekat dari koordinat |
+| ~~`search_food_prices`~~ | Disembunyikan sejak nmcp v2.3.0. Harga pangan, 223 pasar WFP |
+| ~~`search_minerals`~~ | Disembunyikan sejak nmcp v2.3.0. Data mineral, 2.509 entri |
+| ~~`search_fishing_ports`~~ | Disembunyikan sejak nmcp v2.3.0. Pelabuhan perikanan, 538 entri |
+| ~~`search_commodity_datasets`~~ | Disembunyikan sejak nmcp v2.3.0. Dataset komoditas, 79 entri |
+| ~~`commodity_polygons`~~ | Disembunyikan sejak nmcp v2.3.0. Poligon komoditas (ArcGIS, live) |
+| ~~`commodity_summary`~~ | Disembunyikan sejak nmcp v2.3.0. Ringkasan komoditas satu tempat |
+| ~~`search_kopdes`~~ | Disembunyikan sejak nmcp v2.3.0. Cari Koperasi Desa Merah Putih (nama/desa/kecamatan/kabupaten/provinsi) |
+| ~~`kopdes_summary`~~ | Disembunyikan sejak nmcp v2.3.0. Rekap Kopdes: nasional, atau satu provinsi/kabupaten/kecamatan (total, beroperasi, total omzet + transaksi) |
+| ~~`kopdes_near`~~ | Disembunyikan sejak nmcp v2.3.0. Kopdes terdekat dari koordinat |
 | `list_bus_services` | 5 layanan bus live MitraDarat FMS (BRT, Teman Bus, KSPN, Perintis, AKAP) |
 | `list_bus_koridor` / `bus_routes` | Daftar koridor (rute) satu layanan bus |
 | `get_live_buses` | Posisi GPS live bus satu koridor (BRT/Teman Bus/KSPN/Perintis) |

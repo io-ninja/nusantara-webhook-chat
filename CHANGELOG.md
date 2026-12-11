@@ -3,6 +3,17 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.9.0] — 2026-12-12
+
+### Dihapus
+
+- `system-prompt.md`: semua panduan komoditas (harga pangan, mineral,
+  pelabuhan perikanan, poligon, dataset) dan Kopdes: 9 tool di daftar tool,
+  alur 4.10, bagian 7.11, contoh Kopdes, cakupan topik, daftar kemampuan
+  sapaan, dan `komoditas` di daftar `[[halaman:…]]`. Tool-nya disembunyikan
+  di nusantara-mcp v2.3.0. Ditambah aturan singkat: bila ditanya, jawab
+  belum tersedia di layanan ini. Isi lama ada di riwayat git (v0.8.0).
+
 ## [0.8.0] — 2026-12-12
 
 ### Ditambahkan
