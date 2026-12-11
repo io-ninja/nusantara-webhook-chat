@@ -136,7 +136,7 @@ Request sama dengan `/api/chat`. Respons `text/event-stream`:
 | Event | Data | Arti |
 |---|---|---|
 | `token` | teks (mentah) | Delta token jawaban, di-append |
-| `tool_start` | `{"type":"tool_start","server":"nmcp","tool":"get_live_trains"}` | Agent mulai memanggil tool |
+| `tool_start` | `{"type":"tool_start","server":"nmcp","tool":"geocode_place","detail":"Cikampek"}` | Agent mulai memanggil tool. `detail` (opsional, maks 60 karakter) = ringkasan argumen yang dibaca manusia (tempat, kata kunci, "A → B"); koordinat/bbox tidak disertakan |
 | `tool_done` | `{"type":"tool_done","server":"nmcp","tool":"get_live_trains","ok":true}` | Tool selesai (ok/false) |
 | `status` | teks | Status, mis. "Menghubungkan ke MCP…" |
 | `done` | `{"type":"done","session_id":"…","reply":"…","tools_used":[…],"usage":{…}}` | Selesai |

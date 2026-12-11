@@ -3,6 +3,21 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 Versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.10.0] — 2026-12-12
+
+### Ditambahkan
+
+- Event `tool_start` membawa `detail` opsional: ringkasan argumen yang dibaca
+  manusia (tempat, kata kunci, "A → B"; maks 60 karakter, tanpa
+  koordinat/bbox) untuk progres langsung di chat djitm.
+
+### Diubah
+
+- `system-prompt.md`: sapaan memperkenalkan diri sebagai IntegrasiHub
+  Assistant dengan 4 kemampuan dan contoh pertanyaan. Pertanyaan komoditas
+  atau Kopdes dijawab "tidak tersedia di IntegrasiHub Assistant" tanpa
+  menyinggung fitur yang dihapus.
+
 ## [0.9.0] — 2026-12-12
 
 ### Dihapus

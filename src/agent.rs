@@ -22,6 +22,9 @@ pub enum AgentEvent {
     ToolStart {
         server: String,
         tool: String,
+        /// Ringkasan argumen untuk UI progres (mis. "Cikampek", "Gambir → Bandung").
+        #[serde(skip_serializing_if = "Option::is_none")]
+        detail: Option<String>,
     },
     ToolDone {
         server: String,
@@ -165,15 +168,16 @@ pub async fn run_agent(
                 Some((s, t)) => (s.to_string(), t.to_string()),
                 None => ("?".to_string(), name.clone()),
             };
+            let args: Value = serde_json::from_str(&call.function.arguments).unwrap_or(Value::Null);
             if let Some(tx) = &events {
                 let _ = tx
                     .send(AgentEvent::ToolStart {
                         server: server.clone(),
                         tool: tool.clone(),
+                        detail: tool_detail(&args),
                     })
                     .await;
             }
-            let args: Value = serde_json::from_str(&call.function.arguments).unwrap_or(Value::Null);
             let result = state.mcp.call(&name, args).await;
             let (ok, text) = match result {
                 // Isi tool bisa berupa payload gagal terstruktur
@@ -219,5 +223,37 @@ fn truncate(s: &str, max_chars: usize) -> String {
     } else {
         let t: String = s.chars().take(max_chars).collect();
         format!("{t}\n…[dipotong, {max_chars} karakter pertama ditampilkan]")
+    }
+}
+
+/// Argumen yang dibaca manusia dari panggilan tool (tempat, kata kunci, kode), untuk langkah
+/// progres di UI. Hanya string pendek; koordinat/bbox/angka tidak ditampilkan.
+fn tool_detail(args: &Value) -> Option<String> {
+    let get = |k: &str| {
+        args.get(k)
+            .and_then(|v| v.as_str())
+            .map(|s| s.chars().filter(|c| !c.is_control()).collect::<String>().trim().to_string())
+            .filter(|s| !s.is_empty() && !s.chars().all(|c| c.is_ascii_digit() || ",.- ".contains(c)))
+    };
+    let text = match (get("from"), get("to")) {
+        (Some(a), Some(b)) => Some(format!("{a} → {b}")),
+        _ => ["place", "q", "query", "text", "name", "kategori", "jalur", "code", "plat", "layer"].iter().find_map(|k| get(k)),
+    }?;
+    Some(if text.chars().count() > 60 { text.chars().take(59).collect::<String>() + "…" } else { text })
+}
+
+#[cfg(test)]
+mod detail_tests {
+    use super::tool_detail;
+    use serde_json::json;
+
+    #[test]
+    fn ringkas_argumen() {
+        assert_eq!(tool_detail(&json!({"from": "Gambir", "to": "Bandung"})).as_deref(), Some("Gambir → Bandung"));
+        assert_eq!(tool_detail(&json!({"q": "posko", "lat": -6.3})).as_deref(), Some("posko"));
+        assert_eq!(tool_detail(&json!({"from": "-6.17,106.83", "to": "Bandung"})), None);
+        assert_eq!(tool_detail(&json!({"bbox": "-7,106,-6,108"})), None);
+        assert_eq!(tool_detail(&json!({"place": "a\u{7}b"})).as_deref(), Some("ab"));
+        assert_eq!(tool_detail(&json!({"q": "x".repeat(80)})).unwrap().chars().count(), 60);
     }
 }
